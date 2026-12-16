@@ -42,11 +42,31 @@ spring:
               enabled: true
               lower-case-service-id: true
           routes:
-            - id: ms-catalogo-service
+            - id: ms-catalogo-service-categoria
               uri: lb://ms-catalogo-service
               predicates:
                 - Path=/categoria/**
+            - id: ms-catalogo-service-equipo
+              uri: lb://ms-catalogo-service
+              predicates:
+                - Path=/equipo/**
             - id: ms-producto-service
               uri: lb://ms-producto-service
               predicates:
                 - Path=/producto/**
+            - id: ms-caja-service
+              uri: lb://ms-caja-service
+              predicates:
+                - Path=/caja/**
+            - id: ms-inventario-service
+              uri: lb://ms-inventario-service
+              predicates:
+                - Path=/inventario/**
+            - id: ms-compras-service
+              uri: lb://ms-compras-service
+              predicates:
+                - Path=/compras/**
+            - id: ms-ventas-service
+              uri: lb://ms-ventas-service
+              predicates:
+                - Path=/ventas/**
